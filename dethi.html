@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thi trắc nghiệm kiến thức Đội</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #eef3f8;
+      color: #1f2937;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0d47a1, #1565c0);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 50%;
+      padding: 4px;
+    }
+
+    .header-text h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .header-text p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    .field input:focus {
+      border-color: #1976d2;
+      box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.12);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .exam-note {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .timer {
+      background: #fff3f3;
+      color: #c62828;
+      border: 1px solid #ffcdd2;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 22px;
+      font-weight: 700;
+      min-width: 210px;
+      text-align: center;
+    }
+
+    .question {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .question h3 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    .option {
+      display: block;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      line-height: 1.5;
+    }
+
+    .option:hover {
+      background: #f8fbff;
+      border-color: #bfdbfe;
+    }
+
+    .option input {
+      margin-right: 10px;
+      transform: scale(1.1);
+    }
+
+    .submit-wrap {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #1976d2, #0d47a1);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 34px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(25, 118, 210, 0.22);
+    }
+
+    .submit-btn:hover {
+      opacity: 0.96;
+    }
+
+    .result-card {
+      display: none;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .result-header h2 {
+      margin: 0 0 10px;
+      color: #0d47a1;
+      font-size: 30px;
+    }
+
+    .score-box {
+      margin: 16px auto 6px;
+      max-width: 320px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 16px;
+      color: #166534;
+      font-size: 32px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .student-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .student-info div {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th, td {
+      border: 1px solid #dbe2ea;
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    th {
+      background: #1976d2;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .status-correct {
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    .status-wrong {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    .status-empty {
+      color: #d97706;
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .info-grid,
+      .student-info {
+        grid-template-columns: 1fr;
+      }
+
+      .header-text h1 {
+        font-size: 22px;
+      }
+
+      .question h3 {
+        font-size: 18px;
+      }
+
+      .timer {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-inner">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Logo_%C4%90o%C3%A0n_TNCS_H%E1%BB%93_Ch%C3%AD_Minh.svg/512px-Logo_%C4%90o%C3%A0n_TNCS_H%E1%BB%93_Ch%C3%AD_Minh.svg.png" alt="Logo Đoàn">
+      <div class="header-text">
+        <h1>THI TRẮC NGHIỆM KIẾN THỨC ĐỘI</h1>
+        <p>Thời gian làm bài: 15 phút | Số câu: 20</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="info-grid">
+        <div class="field">
+          <label for="username">Họ và tên</label>
+          <input type="text" id="username" placeholder="Nhập họ và tên">
+        </div>
+        <div class="field">
+          <label for="unit">Đơn vị công tác</label>
+          <input type="text" id="unit" placeholder="Nhập đơn vị công tác">
+        </div>
+      </div>
+
+      <div class="top-bar">
+        <div class="exam-note">
+          Vui lòng điền đầy đủ thông tin trước khi làm bài. Hệ thống sẽ tự động nộp khi hết thời gian.
+        </div>
+        <div class="timer" id="timer">15:00</div>
+      </div>
+    </div>
+
+    <form id="quizForm"></form>
+
+    <div class="submit-wrap">
+      <button type="button" class="submit-btn" onclick="submitQuiz()">Nộp bài</button>
+    </div>
+
+    <div id="result" class="result-card"></div>
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxNVfiia3RBaIyCTpeRGem7Af3r-0UWnBPBhGblm4g5k_ytM2aTpjkj1Jn2YAE20Uyt/exec";
+
+    let timeLeft = 15 * 60;
+    let isSubmitted = false;
+
+    const questions = [
+      {
+        question: "Câu 1. Đội Thiếu niên Tiền phong Hồ Chí Minh thành lập ngày, tháng, năm nào?",
+        options: {
+          A: "15/5/1931",
+          B: "15/5/1951",
+          C: "15/5/1941",
+          D: "15/5/1961"
+        },
+        answer: "C"
+      },
+      {
+        question: "Câu 2. Điều lệ Đội TNTP Hồ Chí Minh có mấy chương, bao nhiêu điều?",
+        options: {
+          A: "7 chương, 15 điều",
+          B: "7 chương, 17 điều",
+          C: "7 chương, 20 điều",
+          D: "7 chương, 21 điều"
+        },
+        answer: "D"
+      },
+      {
+        question: "Câu 3. Khi chỉnh đốn đội ngũ hàng dọc, hàng ngang, chữ U, cự ly rộng giữa 2 đội viên cùng phân đội bằng:",
+        options: {
+          A: "Một cánh tay trái",
+          B: "Một khuỷu tay trái",
+          C: "Một cánh tay phải",
+          D: "Một khuỷu tay phải"
+        },
+        answer: "A"
+      },
+      {
+        question: "Câu 4. Đội viên có mấy quyền?",
+        options: {
+          A: "2",
+          B: "3",
+          C: "4",
+          D: "5"
+        },
+        answer: "B"
+      },
+      {
+        question: "Câu 5. Có bao nhiêu nghi lễ của Đội?",
+        options: {
+          A: "7",
+          B: "8",
+          C: "9",
+          D: "10"
+        },
+        answer: "B"
+      },
+      {
+        question: "Câu 6. Bác Hồ viết thư gửi thiếu nhi tháng 9 năm nào?",
+        options: {
+          A: "1945",
+          B: "1954",
+          C: "1955",
+          D: "1946"
+        },
+        answer: "A"
+      },
+      {
+        question: "Câu 7. Sau ngày đất nước thống nhất, Ban Chấp hành Trung ương Đảng Cộng sản Việt Nam đã trao cho Đội khẩu hiệu hành động mới là gì?",
+        options: {
+          A: "Vâng lời Bác Hồ dạy, hãy sẵn sàng!",
+          B: "Vì Tổ quốc xã hội chủ nghĩa. Vì lý tưởng của Bác Hồ vĩ đại, sẵn sàng!",
+          C: "Thiếu nhi Việt Nam - Thi đua nghìn việc tốt.",
+          D: "Măng non đất nước - Tiếp bước cha anh."
+        },
+        answer: "B"
+      },
+      {
+        question: "Câu 8. Tên gọi đầu tiên của Đội là:",
+        options: {
+          A: "Hồng nhi Đội",
+          B: "Hội Nhi đồng Cứu quốc",
+          C: "Đội Thiếu nhi Tháng Tám",
+          D: "Đội TNTP Hồ Chí Minh"
+        },
+        answer: "B"
+      },
+      {
+        question: "Câu 9. Đội ca của Đội TNTP Hồ Chí Minh là bài nào?",
+        options: {
+          A: "Nhanh bước nhanh nhi đồng",
+          B: "Đội ta lớn lên cùng đất nước",
+          C: "Hành khúc Đội",
+          D: "Cùng nhau ta đi lên"
+        },
+        answer: "D"
+      },
+      {
+        question: "Câu 10. Phong trào kế hoạch nhỏ bắt đầu xuất hiện từ năm nào và công trình lúc bấy giờ là gì?",
+        options: {
+          A: "1959; Hợp tác xã Măng non",
+          B: "1958; Vì Miền Nam ruột thịt",
+          C: "1958; Nhà máy nhựa Thiếu niên Tiền phong",
+          D: "1976; Đoàn tàu Thống nhất"
+        },
+        answer: "C"
+      },
+      {
+        question: "Câu 11. Đồng phục của Đội viên là:",
+        options: {
+          A: "Áo sơ mi trắng, quần hoặc váy màu xanh tím than, mũ calô xanh",
+          B: "Áo sơ mi xanh, quần hoặc váy màu xanh tím than, mũ calô trắng viền đỏ",
+          C: "Áo sơ mi màu trắng. Quần âu hoặc váy (đối với đội viên nữ) màu sẫm. Đi giày hoặc dép có quai hậu.",
+          D: "Tuỳ theo điều kiện của đơn vị"
+        },
+        answer: "C"
+      },
+      {
+        question: "Câu 12. Động tác chào trong nghi thức Đội được sử dụng trong:",
+        options: {
+          A: "Báo cáo",
+          B: "Chào cờ",
+          C: "Các nghi lễ hoạt động của Đội",
+          D: "a và b đúng"
+        },
+        answer: "D"
+      },
+      {
+        question: "Câu 13. Khi nghe lệnh tập hợp đội hình hàng dọc, chi đội 1 sẽ chạy về:",
+        options: {
+          A: "Bên trái của chỉ huy",
+          B: "Bên phải của chỉ huy",
+          C: "Hai phía của chỉ huy",
+          D: "Phía đằng sau của chỉ huy"
+        },
+        answer: "B"
+      },
+      {
+        question: "Câu 14. Lễ duyệt Đội được tổ chức nhằm:",
+        options: {
+          A: "Thể hiện sự quan tâm của các tổ chức đối với tổ chức Đội.",
+          B: "Nâng cao tinh thần trách nhiệm của các em đội viên với tổ chức của mình.",
+          C: "Cả a và b đều đúng.",
+          D: "Cả a và b đều sai."
+        },
+        answer: "C"
+      },
+      {
+        question: "Câu 15. Theo Điều lệ Đội TNTP Hồ Chí Minh, mục tiêu phấn đấu, rèn luyện của đội viên là:",
+        options: {
+          A: "5 điều Bác Hồ dạy.",
+          B: "Con ngoan, trò giỏi, đội viên tốt.",
+          C: "Trở thành đoàn viên tốt, công dân tốt.",
+          D: "Chăm ngoan, học giỏi, cháu ngoan Bác Hồ."
+        },
+        answer: "A"
+      },
+      {
+        question: "Câu 16. Nguyên tắc hoạt động của Đội là:",
+        options: {
+          A: "Tự nguyện",
+          B: "Tự quản",
+          C: "Có hướng dẫn",
+          D: "Tự nguyện, tự quản, có hướng dẫn"
+        },
+        answer: "D"
+      },
+      {
+        question: "Câu 17. Cấp hiệu Chi đội trưởng là:",
+        options: {
+          A: "2 sao 3 vạch",
+          B: "2 sao 1 vạch",
+          C: "2 sao 2 vạch",
+          D: "1 sao 2 vạch"
+        },
+        answer: "C"
+      },
+      {
+        question: "Câu 18. Đội Thiếu niên Tiền phong Hồ Chí Minh được thành lập tại huyện nào của tỉnh Cao Bằng?",
+        options: {
+          A: "Huyện Bảo Lâm",
+          B: "Huyện Trùng Khánh",
+          C: "Huyện Hòa Quảng",
+          D: "Huyện Hà Quảng"
+        },
+        answer: "D"
+      },
+      {
+        question: "Câu 19. Để thành lập chi đội cần tối thiểu bao nhiêu đội viên?",
+        options: {
+          A: "2",
+          B: "3",
+          C: "4",
+          D: "5"
+        },
+        answer: "C"
+      },
+      {
+        question: "Câu 20. Theo nghi thức và hướng dẫn thực hiện nghi thức Đội TNTP Hồ Chí Minh, mỗi liên đội có ít nhất 1 bộ trống gồm:",
+        options: {
+          A: "1 trống cái và ít nhất 2 trống con, 1 kèn nếu có điều kiện.",
+          B: "1 trống cái và ít nhất 3 trống con, 1 kèn nếu có điều kiện.",
+          C: "1 trống cái và ít nhất 4 trống con, 1 kèn nếu có điều kiện.",
+          D: "Tùy vào điều kiện thực tế của từng đơn vị."
+        },
+        answer: "B"
+      }
+    ];
+
+    const quizForm = document.getElementById("quizForm");
+    const resultBox = document.getElementById("result");
+    const timerBox = document.getElementById("timer");
+
+    function renderQuestions() {
+      let html = "";
+      questions.forEach((q, index) => {
+        html += `<div class="question">`;
+        html += `<h3>${q.question}</h3>`;
+        for (const key in q.options) {
+          html += `
+            <label class="option">
+              <input type="radio" name="q${index}" value="${key}">
+              <strong>${key}.</strong> ${q.options[key]}
+            </label>
+          `;
+        }
+        html += `</div>`;
+      });
+      quizForm.innerHTML = html;
+    }
+
+    renderQuestions();
+
+    const timer = setInterval(() => {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerBox.innerText =
+        `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+      timeLeft--;
+
+      if (timeLeft < 0 && !isSubmitted) {
+        clearInterval(timer);
+        alert("Đã hết thời gian làm bài. Hệ thống sẽ tự động nộp bài.");
+        submitQuiz();
+      }
+    }, 1000);
+
+    function submitQuiz() {
+      if (isSubmitted) return;
+
+      const name = document.getElementById("username").value.trim();
+      const unit = document.getElementById("unit").value.trim();
+
+      if (!name || !unit) {
+        alert("Vui lòng nhập đầy đủ Họ và tên và Đơn vị công tác trước khi nộp bài.");
+        return;
+      }
+
+      isSubmitted = true;
+      clearInterval(timer);
+
+      let score = 0;
+      let resultRows = "";
+
+      questions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const userAnswer = selected ? selected.value : "—";
+
+        let statusText = "";
+        let statusClass = "";
+
+        if (userAnswer === q.answer) {
+          score++;
+          statusText = "Đúng";
+          statusClass = "status-correct";
+        } else if (userAnswer === "—") {
+          statusText = "Chưa chọn";
+          statusClass = "status-empty";
+        } else {
+          statusText = "Sai";
+          statusClass = "status-wrong";
+        }
+
+        resultRows += `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${userAnswer}</td>
+            <td>${q.answer}</td>
+            <td class="${statusClass}">${statusText}</td>
+          </tr>
+        `;
+      });
+
+      fetch(scriptURL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify({
+          name: name,
+          unit: unit,
+          score: score
+        })
+      });
+
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        <div class="result-header">
+          <h2>KẾT QUẢ BÀI THI</h2>
+          <div class="score-box">${score}/${questions.length} điểm</div>
+        </div>
+
+        <div class="student-info">
+          <div><strong>Họ và tên:</strong> ${name}</div>
+          <div><strong>Đơn vị công tác:</strong> ${unit}</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Câu</th>
+                <th>Bạn chọn</th>
+                <th>Đáp án đúng</th>
+                <th>Kết quả</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${resultRows}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      resultBox.scrollIntoView({ behavior: "smooth" });
+
+      document.querySelector(".submit-btn").disabled = true;
+      document.querySelector(".submit-btn").innerText = "Đã nộp bài";
+      document.querySelector(".submit-btn").style.opacity = "0.7";
+      document.querySelector(".submit-btn").style.cursor = "not-allowed";
+    }
+  </script>
+</body>
+</html>
